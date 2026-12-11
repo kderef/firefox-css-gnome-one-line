@@ -56,7 +56,7 @@ To install this theme, you can run this command, which uses *curl* to download a
 > Always be careful when running scripts from the Internet.
 
 ```sh
-curl -s -o- https://raw.githubusercontent.com/OWNER/firefox-gnome-oneline/main/scripts/install-by-curl.sh | bash
+curl -s -o- https://raw.githubusercontent.com/kderef/firefox-css-gnome-one-line/main/scripts/install-by-curl.sh | bash
 ```
 
 ## Installation scripts
