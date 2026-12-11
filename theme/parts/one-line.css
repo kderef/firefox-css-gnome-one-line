@@ -148,3 +148,15 @@
 #reader-mode-button {
 	display: none !important;
 }
+
+/* URL bar: hide the search engine selector and the "go" arrow.
+ * The selector still shows while a search engine is picked with a keyword
+ * such as "@wikipedia", so you can see the mode and close it.
+ * The engine buttons at the bottom of the results list are hidden too. */
+#urlbar:not([searchmode]) .searchmode-switcher,
+#urlbar:not([searchmode]) #urlbar-searchmode-switcher,
+.urlbarView .search-one-offs,
+#urlbar-go-button,
+.search-go-button {
+	display: none !important;
+}
