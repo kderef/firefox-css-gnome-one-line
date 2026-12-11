@@ -17,3 +17,7 @@ user_pref("browser.theme.dark-private-windows", false);
 // Enable rounded bottom window corners
 user_pref("widget.gtk.rounded-bottom-corners.enabled", true);
 
+
+// One-line fork: open menus and panels at once, without the slide/fade
+// animation. Set to 1 (or remove) to get the animation back.
+user_pref("ui.panelAnimations", 0);

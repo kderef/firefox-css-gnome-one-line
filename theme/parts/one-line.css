@@ -168,3 +168,12 @@
 #urlbar:not([searchmode]) .urlbar-input-box {
 	padding-inline-start: 8px !important;
 }
+
+/* Snappier menus and panels. Firefox fades them in over about 200ms, which
+ * feels sluggish next to GNOME. ui.panelAnimations = 0 in user.js already
+ * drops the slide; this shortens the fade. */
+panel, menupopup {
+	--panel-motion-duration-enter: 80ms !important;
+	--panel-motion-duration-exit: 80ms !important;
+	--panel-motion-duration-fade: 80ms !important;
+}

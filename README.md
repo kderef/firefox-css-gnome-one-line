@@ -14,6 +14,7 @@ Differences from upstream:
 - One-line layout (`theme/parts/one-line.css`). Turn it off with `gnomeTheme.oneLine.disabled`.
 - The bookmark star and reader view buttons are hidden from the URL bar (Ctrl+D and Ctrl+Alt+R still work).
 - The search engine selector, the engine buttons under the results and the "go" arrow are hidden from the URL bar. Typing a keyword such as `@wikipedia` still picks an engine.
+- Faster animations: button and tab transitions take 150ms instead of 300/200ms, and menus open without Firefox's slide-in animation (`ui.panelAnimations` set to `0` in `configuration/user.js`) and with a shorter fade.
 
 Please report problems with this fork here, not to the upstream project.
 
