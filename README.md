@@ -2,6 +2,8 @@
 
 # Firefox GNOME theme, one-line
 
+> disclaimer: fully AI slop
+
 <br>
 
 **A GNOME theme for Firefox with the tabs in the header bar row**
