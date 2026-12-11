@@ -1,0 +1,150 @@
+/* One-line layout
+ *
+ * Puts the tab strip in the same row as the header bar, in the way the
+ * Cascade theme does (https://github.com/andreasgrafen/cascade):
+ *
+ *   [ ← → ⟳ | URL bar | ⋯ ☰ ][ tab | tab | tab | +        – □ × ]
+ *   \_______ #nav-bar ______/\______________ #TabsToolbar _______/
+ *
+ * The header bar keeps its GNOME look. It only gets narrower, and the
+ * window controls move to the end of the tab strip so they stay at the
+ * far edge of the window.
+ *
+ * Off when:
+ * - vertical tabs are on (sidebar.verticalTabs)
+ * - "Tabs as headerbar" is on (gnomeTheme.tabsAsHeaderbar), which is a
+ *   different layout
+ * - gnomeTheme.oneLine.disabled is true
+ * - the window is narrower than 1000px; the theme falls back to two rows */
+
+@namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
+
+:root {
+	/* Width of the header bar part (navigation buttons, URL bar, menu).
+	 * The tab strip gets the rest of the row. */
+	--gnome-oneline-navbar-width: 35vw;
+	/* Width while the URL bar is focused. Set it larger than the value above
+	 * to make the URL bar grow while you type, like Cascade can. */
+	--gnome-oneline-navbar-width-focused: var(--gnome-oneline-navbar-width);
+}
+
+@media (not -moz-pref("sidebar.verticalTabs")) and (not -moz-pref("gnomeTheme.tabsAsHeaderbar")) and (not -moz-pref("gnomeTheme.oneLine.disabled")) and (min-width: 1000px) {
+
+	:root {
+		/* One bar, one colour: tabs sit on the header bar background */
+		--gnome-tabbar-background: var(--gnome-headerbar-background) !important;
+	}
+
+	/* Toolbox becomes a wrapping row. Every toolbar takes a full row except
+	 * the header bar and the tab strip, which share the first one. */
+	#navigator-toolbox {
+		flex-direction: row !important;
+		flex-wrap: wrap !important;
+	}
+	/* Older Firefox versions wrap the tab strip in #titlebar */
+	#navigator-toolbox > #titlebar {
+		display: contents !important;
+	}
+	#navigator-toolbox > *,
+	#navigator-toolbox > #titlebar > * {
+		flex: 1 0 100%;
+	}
+
+	#navigator-toolbox #toolbar-menubar {
+		order: -1 !important;
+	}
+	#navigator-toolbox #nav-bar {
+		order: 1 !important;
+		flex: 0 1 var(--gnome-oneline-navbar-width) !important;
+		min-width: 0 !important;
+		transition: flex-basis var(--gnome-animation-time) ease-out;
+	}
+	#navigator-toolbox:has(#urlbar[focused]) #nav-bar {
+		flex-basis: var(--gnome-oneline-navbar-width-focused) !important;
+	}
+	#navigator-toolbox #TabsToolbar {
+		order: 2 !important;
+		flex: 1 1 0 !important;
+		min-width: 0 !important;
+	}
+	#navigator-toolbox #PersonalToolbar {
+		order: 3 !important;
+	}
+
+	/* Header bar: let the URL bar fill the space instead of being centred
+	 * between two flexible spaces */
+	#nav-bar toolbarspring {
+		flex: 0 1 var(--gnome-toolbar-spacing) !important;
+		min-width: 0 !important;
+	}
+	#urlbar-container {
+		flex: 1 1 auto !important;
+		min-width: 0 !important;
+		width: auto !important;
+	}
+
+	/* The private window eye sits on the first flexible space, which is now
+	 * a few pixels wide. Firefox's own private window label goes back in the
+	 * tab strip instead. */
+	:root[privatebrowsingmode="temporary"] #nav-bar toolbarspring:first-of-type::before {
+		display: none !important;
+	}
+	:root[privatebrowsingmode="temporary"] #TabsToolbar .private-browsing-indicator-with-label {
+		display: flex !important;
+	}
+
+	/* Window controls: move from the header bar to the end of the tab strip */
+	:root[customtitlebar] #nav-bar .titlebar-buttonbox-container {
+		display: none !important;
+	}
+	:root[customtitlebar]:not([inDOMFullscreen]) #TabsToolbar .titlebar-buttonbox-container {
+		display: flex !important;
+		visibility: visible !important;
+	}
+
+	/* Rounded window corners: left one on the header bar, right one on the tab strip */
+	:root[customtitlebar][sizemode="normal"]:not([gtktiledwindow="true"]) {
+		#nav-bar {
+			border-start-end-radius: 0 !important;
+		}
+		#TabsToolbar {
+			border-start-end-radius: env(-moz-gtk-csd-titlebar-radius, 8px) !important;
+		}
+	}
+
+	/* Tab strip: same height and vertical spacing as the header bar */
+	#TabsToolbar {
+		padding-block: 0 !important;
+
+		.toolbarbutton-1 {
+			margin-block: var(--gnome-toolbar-padding) !important;
+		}
+	}
+
+	#tabbrowser-tabs[orient="horizontal"] {
+		/* Tabs have bottom padding only, since they normally sit under the
+		 * header bar. Give them the same padding on top. */
+		:not([collapsed]) > .tabbrowser-tab,
+		.tabbrowser-tab {
+			padding-top: var(--gnome-toolbar-padding) !important;
+		}
+
+		/* Separators: centre them now that the padding is even.
+		 * Same selectors as the rule in tabsbar.css, or that one wins. */
+		tab:not(:first-of-type)::after,
+		&:has(#pinned-tabs-container > tab:not([hidden])) #tabbrowser-arrowscrollbox > tab:first-of-type::after {
+			inset-block: calc(var(--gnome-toolbar-padding) + 3px);
+		}
+	}
+
+	tab-split-view-wrapper {
+		margin-top: var(--gnome-toolbar-padding) !important;
+	}
+}
+
+/* URL bar: hide the bookmark star and the reader view button.
+ * Bookmarking still works with Ctrl+D, reader view with Ctrl+Alt+R. */
+#star-button-box,
+#reader-mode-button {
+	display: none !important;
+}
