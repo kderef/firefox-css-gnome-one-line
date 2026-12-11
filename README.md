@@ -2,7 +2,7 @@
 
 # Firefox GNOME theme, one-line
 
-> disclaimer: fully AI slop
+*disclaimer: fully AI slop*
 
 <br>
 
