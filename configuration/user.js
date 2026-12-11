@@ -18,6 +18,8 @@ user_pref("browser.theme.dark-private-windows", false);
 user_pref("widget.gtk.rounded-bottom-corners.enabled", true);
 
 
-// One-line fork: open menus and panels at once, without the slide/fade
-// animation. Set to 1 (or remove) to get the animation back.
+// One-line fork: no animations, they lag on some systems.
+// Menus and panels open without sliding in. Set to 1 to get it back.
 user_pref("ui.panelAnimations", 0);
+// Tabs open and close without animating. Set to true to get it back.
+user_pref("toolkit.cosmeticAnimations.enabled", false);

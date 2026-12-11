@@ -15,8 +15,8 @@
 	--gnome-content-padding: 12px;
 	
 	/* Animations */
-	--gnome-animation-time: 150ms; /* one-line fork: upstream uses 300ms */
-	--gnome-tab-animation-time: 150ms; /* one-line fork: upstream uses 200ms */
+	--gnome-animation-time: 0ms; /* one-line fork: no animations (upstream: 300ms) */
+	--gnome-tab-animation-time: 0ms; /* one-line fork: no animations (upstream: 200ms) */
 
 	@media (prefers-reduced-motion) {
 		--gnome-animation-time: 0ms;
