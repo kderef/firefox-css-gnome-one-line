@@ -149,7 +149,8 @@
 	display: none !important;
 }
 
-/* URL bar: hide the search engine selector and the "go" arrow.
+/* URL bar: hide the search engine selector and the "go" arrow (an id before
+ * Firefox 156, a class after).
  * The selector still shows while a search engine is picked with a keyword
  * such as "@wikipedia", so you can see the mode and close it.
  * The engine buttons at the bottom of the results list are hidden too. */
@@ -157,6 +158,13 @@
 #urlbar:not([searchmode]) #urlbar-searchmode-switcher,
 .urlbarView .search-one-offs,
 #urlbar-go-button,
+.urlbar-go-button,
 .search-go-button {
 	display: none !important;
+}
+
+/* With the engine selector gone the text started at the very edge of the
+ * URL bar. Give it some room. */
+#urlbar:not([searchmode]) .urlbar-input-box {
+	padding-inline-start: 8px !important;
 }
