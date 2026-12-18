@@ -6,5 +6,5 @@
 @import "includes/tweaks.css";
 
 /* Your own changes: create customChrome.css next to this file.
- * It is loaded last and the install script never overwrites it. */
+ * It is loaded last and git ignores it, so updates never touch it. */
 @import "customChrome.css";

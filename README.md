@@ -8,7 +8,7 @@ Firefox's own look, with the tabs on the same line as the URL bar.
 
 The navigation buttons and URL bar take the left part of the row, the tabs take the rest, and the window controls stay at the far end. The layout idea comes from [Cascade](https://github.com/andreasgrafen/cascade). It switches back to Firefox's normal two rows with vertical tabs and in windows narrower than 1000px.
 
-Also included, each in `chrome/includes/tweaks.css` so you can delete any of them:
+Also included, each in `includes/tweaks.css` so you can delete any of them:
 - No bookmark star or reader view button in the URL bar (Ctrl+D and Ctrl+Alt+R still work).
 - No search engine selector, engine buttons under the results, or "go" arrow in the URL bar. Typing a keyword such as `@wikipedia` still picks an engine.
 - No animations: menus open at once and tabs open and close without animating (`ui.panelAnimations` and `toolkit.cosmeticAnimations.enabled` in `user.js`).
@@ -17,33 +17,26 @@ The GNOME-styled version of this theme is kept on the [`gnome` branch](https://g
 
 ## Install
 
-```sh
-git clone https://github.com/kderef/firefox-css-gnome-one-line.git
-cd firefox-css-gnome-one-line
-./scripts/install.sh
-```
-
-This finds your Firefox profiles (normal, Flatpak and Snap) and copies `chrome/` and the prefs from `user.js` into each one. An existing `userChrome.css` is moved aside as `userChrome.css.bak-*`. If the script can't find your profile, pass its folder, which `about:support` shows under "Profile Folder":
+This repository is meant to be cloned as the `chrome` folder of your Firefox profile. `about:support` shows the profile under "Profile Folder".
 
 ```sh
-./scripts/install.sh ~/.mozilla/firefox/abcd1234.default-release
+cd ~/.mozilla/firefox/abcd1234.default-release   # your profile folder
+mv chrome chrome.old                              # if you already have one
+git clone https://github.com/kderef/firefox-css-gnome-one-line.git chrome
+cat chrome/user.js >> user.js
 ```
 
-Restart Firefox afterwards. To update, `git pull` and run the script again.
+The last line adds the prefs from `user.js` to your profile. The only one required is `toolkit.legacyUserProfileCustomizations.stylesheets`, so you can also set that one in `about:config` instead. Restart Firefox afterwards.
 
-### Manual install
-
-1. Copy the contents of `chrome/` into the `chrome` folder of your profile (create it if needed).
-2. In `about:config`, set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true`, and the other prefs in `user.js` if you want them.
-3. Restart Firefox.
+To update, run `git pull` inside `chrome` and restart Firefox.
 
 ### Coming from the GNOME version
 
-The script replaces the GNOME theme's `userChrome.css` and removes its import from `userContent.css`. You can then delete the `chrome/firefox-gnome-theme` folder in your profile.
+Your old `chrome` folder held the GNOME theme. Moving it aside as above removes it. If you had a `userContent.css` with your own changes in it, copy that file into the new `chrome` folder.
 
 ## Settings
 
-Put these in `chrome/customChrome.css` in your profile, which the install script never overwrites:
+Put these in `customChrome.css` inside the `chrome` folder. Git ignores that file, so `git pull` never touches it:
 
 ```css
 :root {
@@ -56,4 +49,4 @@ To go back to two rows without uninstalling, create the boolean pref `oneLine.di
 
 ## Uninstall
 
-Delete `userChrome.css`, `customChrome.css` and `includes/` from your profile's `chrome` folder, and remove the lines this theme added to `user.js`.
+Delete the `chrome` folder from your profile, and remove the lines this theme added to your profile's `user.js`.
