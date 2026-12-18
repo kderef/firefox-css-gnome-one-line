@@ -1,0 +1,81 @@
+/* One-line layout
+ *
+ *   [ ← → ⟳ | URL bar | ⋯ ☰ ][ tab | tab | tab | +        – □ × ]
+ *   \_______ #nav-bar ______/\______________ #TabsToolbar _______/
+ *
+ * Firefox's own look is kept. The navigation toolbar and the tab strip share
+ * one row, the way the Cascade theme does it
+ * (https://github.com/andreasgrafen/cascade). The window controls stay at the
+ * end of the tab strip, where Firefox already puts them.
+ *
+ * Off when:
+ * - vertical tabs are on (sidebar.verticalTabs)
+ * - oneLine.disabled is true in about:config
+ * - the window is narrower than 1000px; Firefox's two rows come back */
+
+:root {
+	/* Width of the navigation part (buttons, URL bar, menu).
+	 * The tabs get the rest of the row. */
+	--one-line-navbar-width: 35vw;
+	/* Width while the URL bar is focused. Make it larger than the value
+	 * above to let the URL bar grow while you type. */
+	--one-line-navbar-width-focused: var(--one-line-navbar-width);
+}
+
+@media (not -moz-pref("sidebar.verticalTabs")) and (not -moz-pref("oneLine.disabled")) and (min-width: 1000px) {
+
+	/* The toolbox becomes a wrapping row. Every toolbar takes a full row
+	 * except the navigation toolbar and the tab strip, which share the
+	 * first one. */
+	#navigator-toolbox {
+		display: flex !important;
+		flex-direction: row !important;
+		flex-wrap: wrap !important;
+	}
+	#navigator-toolbox > * {
+		flex: 1 0 100%;
+	}
+
+	#navigator-toolbox > #toolbar-menubar {
+		order: -1 !important;
+	}
+	#navigator-toolbox > #nav-bar {
+		order: 1 !important;
+		flex: 0 1 var(--one-line-navbar-width) !important;
+		min-width: 0 !important;
+		/* One row, one background: the frame colour behind the tabs */
+		background: transparent !important;
+		border-top: none !important;
+		box-shadow: none !important;
+	}
+	#navigator-toolbox:has(#urlbar[focused]) > #nav-bar {
+		flex-basis: var(--one-line-navbar-width-focused) !important;
+	}
+	#navigator-toolbox > #TabsToolbar {
+		order: 2 !important;
+		flex: 1 1 0 !important;
+		min-width: 0 !important;
+	}
+	#navigator-toolbox > #PersonalToolbar {
+		order: 3 !important;
+	}
+
+	/* The tab strip no longer starts at the window edge: drop the empty
+	 * drag space Firefox puts before the first tab. */
+	#TabsToolbar .titlebar-spacer[type="pre-tabs"] {
+		display: none !important;
+	}
+
+	/* Let the URL bar fill its part instead of sitting between two
+	 * flexible spaces. */
+	#nav-bar toolbarspring {
+		flex: 0 1 4px !important;
+		min-width: 0 !important;
+		max-width: 4px !important;
+	}
+	#urlbar-container {
+		flex: 1 1 auto !important;
+		min-width: 0 !important;
+		width: auto !important;
+	}
+}

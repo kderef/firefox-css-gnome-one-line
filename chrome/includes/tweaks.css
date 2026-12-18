@@ -1,0 +1,34 @@
+/* Smaller changes, each one on its own. Delete a block to undo it. */
+
+/* URL bar: hide the bookmark star and the reader view button.
+ * Ctrl+D still bookmarks, Ctrl+Alt+R still opens reader view. */
+#star-button-box,
+#reader-mode-button {
+	display: none !important;
+}
+
+/* URL bar: hide the search engine selector and the "go" arrow (an id before
+ * Firefox 156, a class after). The selector still shows while an engine is
+ * picked with a keyword such as "@wikipedia", so you can see it and close it.
+ * The engine buttons under the results are hidden too. */
+#urlbar:not([searchmode]) .searchmode-switcher,
+#urlbar:not([searchmode]) #urlbar-searchmode-switcher,
+.urlbarView .search-one-offs,
+#urlbar-go-button,
+.urlbar-go-button,
+.search-go-button {
+	display: none !important;
+}
+
+/* With the engine selector gone, give the URL bar text some room */
+#urlbar:not([searchmode]) .urlbar-input-box {
+	padding-inline-start: 8px !important;
+}
+
+/* No menu and panel animations. ui.panelAnimations = 0 in user.js drops
+ * the slide; this drops the fade. */
+panel, menupopup {
+	--panel-motion-duration-enter: 0ms !important;
+	--panel-motion-duration-exit: 0ms !important;
+	--panel-motion-duration-fade: 0ms !important;
+}

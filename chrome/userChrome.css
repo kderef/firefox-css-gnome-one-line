@@ -1,0 +1,10 @@
+/* Firefox one-line
+ * Stock Firefox look, with the tabs in the same row as the URL bar.
+ * https://github.com/kderef/firefox-css-gnome-one-line */
+
+@import "includes/one-line.css";
+@import "includes/tweaks.css";
+
+/* Your own changes: create customChrome.css next to this file.
+ * It is loaded last and the install script never overwrites it. */
+@import "customChrome.css";
